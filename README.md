@@ -4,6 +4,8 @@ A survival roguelike: a waste-sorting robot fights trash monsters. The game UI i
 
 ![cover](docs/cover.png)
 
+**[Play on itch.io](https://dragoanza.itch.io/last-sorter)**
+
 - 8 monster types, 6 bosses, 20 upgrades, 6 weapon evolutions, 4 robots, missions
 - Online top-20 leaderboard (Supabase)
 - Plain HTML5 Canvas and Web Audio in a single file; installable PWA and Android WebView app
