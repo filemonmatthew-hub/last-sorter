@@ -192,7 +192,7 @@ const TRACKS={
 const hz=n=>440*Math.pow(2,(n-69)/12);
 function audioInit(){
   try{
-    if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination);
+    if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();const comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=8;comp.ratio.value=8;comp.attack.value=.004;comp.release.value=.2;mg.connect(comp);const clip=ac.createWaveShaper(),cur=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1,a=Math.abs(x);cur[i]=Math.sign(x)*(a<.7?a:.7+.28*Math.tanh((a-.7)/.28))}clip.curve=cur;comp.connect(clip);clip.connect(ac.destination);
       noise=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
       setInterval(sequencer,30)}
     if(!document.hidden)ac.resume();
@@ -204,7 +204,7 @@ function sequencer(){
   if(!ac||ac.state!=='running')return;
   const name=state==='menu'||state==='over'?'menu':boss?'boss':'game',tr=TRACKS[name];
   if(name!==curTrack){curTrack=name;step=0;nextT=ac.currentTime+.05}
-  mg.gain.value=!musicOn?0:state==='pause'||state==='level'?.35:1;
+  mg.gain.value=!musicOn?0:state==='pause'||state==='level'?1:2.8;
   if(nextT<ac.currentTime)nextT=ac.currentTime+.02;
   const len=60/tr.bpm/4;
   while(nextT<ac.currentTime+.14){
@@ -214,8 +214,8 @@ function sequencer(){
       if(tr.snare.includes(i)){hiss(t,.13,.07,1800);tone(t,190,.08,'triangle',.05,110)}
       if(i%tr.hat===0)hiss(t,.035,i%4===2?.035:.018,7000);
       if(tr.bass.includes(i))tone(t,hz(root-12+(i%4===2?12:0)),len*1.7,'triangle',.1);
-      const n=tr.lead[i];if(n>=0&&(name!=='game'||(step/64|0)%2===1||i%2===0))tone(t,hz(root+12+n),len*(name==='menu'?3:1.4),tr.wave,name==='menu'?.035:.018);
-      if(i===0)for(const k of[0,3,7])tone(t,hz(root+12+k),len*14,'sine',.018);
+      const n=tr.lead[i];if(n>=0&&(name!=='game'||(step/64|0)%2===1||i%2===0))tone(t,hz(root+12+n),len*(name==='menu'?3:1.4),tr.wave,name==='menu'?.07:.045);
+      if(i===0)for(const k of[0,3,7])tone(t,hz(root+12+k),len*14,'sine',.03);
     }
     step++;nextT+=len;
   }
