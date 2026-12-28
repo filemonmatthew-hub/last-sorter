@@ -19,8 +19,12 @@ Open `index.html` in a browser.
 ## Android build
 `KEYSTORE=/path/key.keystore KEYSTORE_PASS=... android/build.sh`
 
-## Leaderboard
-Schema and security rules are in `supabase/leaderboard.sql`. The key in `index.html` is the public (publishable) key.
+## Leaderboard and login
+Playing needs no account. To appear on the online top 20 (longest survival time), players sign in with Google and pick one nickname. Nicknames are unique and locked, and only the best score per account is shown. The same account works in Last Sorter, Kang Parkir Legend, Warung Madura 24 Jam, Awas Ketipu! and Penjaga Kos Berhantu.
+
+- Sign-in happens in the browser at [filemon-portofolio.my.id/masuk](https://www.filemon-portofolio.my.id/masuk), so it also works from the Android app. The game never sees the Google session, only its own random key.
+- Players can delete their account and scores on that page. What is stored: [privacy page](https://www.filemon-portofolio.my.id/privasi) (Indonesian).
+- Built with Supabase Auth and Postgres. Schema and security rules are in `supabase/leaderboard.sql`; the key in the game is a publishable key.
 
 Built with AI assistance (Claude).
 
