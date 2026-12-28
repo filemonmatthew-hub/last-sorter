@@ -23,3 +23,10 @@ Open `index.html` in a browser.
 Schema and security rules are in `supabase/leaderboard.sql`. The key in `index.html` is the public (publishable) key.
 
 Built with AI assistance (Claude).
+
+## Versi 2.0
+- Sistem Pilah Sampah: empat jenis berlian mengisi meteran Organik, Plastik, Logam, dan B3; tiap meteran penuh memberi kekuatan sendiri.
+- Misi Tong Daur Ulang di peta.
+- 11 jenis monster, 22 upgrade, 8 evolusi, 4 zona.
+- Menang setelah 6 boss, lalu bisa lanjut tanpa batas.
+- Menu baru, garasi bertab, pengaturan (musik, efek, guncangan, getar, joystick), bonus harian.

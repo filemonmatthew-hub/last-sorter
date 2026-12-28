@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
     @Override protected void onPause() { super.onPause(); web.onPause(); }
     @Override protected void onResume() { super.onResume(); web.onResume(); }
     @Override public void onBackPressed() {
-        web.evaluateJavascript("(function(){if(typeof state!=='undefined'&&state==='play'){pause();return 1}return 0})()",
+        web.evaluateJavascript("(function(){return typeof goBack==='function'?goBack():0})()",
             new ValueCallback<String>() {
                 public void onReceiveValue(String v) { if (!"1".equals(v)) finish(); }
             });
