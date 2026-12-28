@@ -30,3 +30,6 @@ Built with AI assistance (Claude).
 - 11 jenis monster, 22 upgrade, 8 evolusi, 4 zona.
 - Menang setelah 6 boss, lalu bisa lanjut tanpa batas.
 - Menu baru, garasi bertab, pengaturan (musik, efek, guncangan, getar, joystick), bonus harian.
+
+## Download
+[Android APK (Android 5+)](https://github.com/filemonmatthew-hub/last-sorter/raw/main/LastSorter.apk)
